@@ -5,7 +5,7 @@ const toast=t=>{const d=document.createElement('div');d.className='toast';d.text
 
 const hero={blink:0,talk:0,mouse:null,tgt:[0,0],next:0,t:0};/* Eye and page field share particle-field.js. */
 /* ===== hero ===== */
-const nm=$('#nm');nm.firstElementChild.textContent='BÁRBARA';nm.setAttribute('aria-label','Bárbara');
+const nm=$('#nm');nm.firstElementChild.textContent='BÁRBARA';nm.setAttribute('aria-label','Barbara iA');
 let sec=0;setInterval(()=>{sec++;$('#clk').textContent=String(sec/60|0).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')},1000);
 $('#more').onclick=e=>{const o=$('#tb').classList.toggle('open');e.currentTarget.textContent=o?'▴':'▾';e.currentTarget.setAttribute('aria-expanded',o)};
 $('#mic').onclick=()=>location.assign('https://leandropor-glitch.github.io/app-barbara/');
@@ -24,7 +24,7 @@ const S={
  cortina:m=>m>=375&&m<1200,cortinaS:m=>m>=400&&m<1170,portao:m=>ON(m,[[430,540],[990,1100]]),carro:m=>!(m>=440&&m<1000),
  garagem:m=>ON(m,[[425,560],[990,1160]]),externa:m=>ON(m,[[1080,1440],[0,330]]),piscina:m=>ON(m,[[1080,1410]])
 };
-const EV=[[0,'00:00 · casa dormindo, ar da suíte em 23°'],[330,'05:30 · luzes do jardim apagadas'],[360,'06:00 · ar da suíte desligado'],[370,'06:10 · abajures acendem devagar: bom dia'],[390,'06:30 · cortinas da suíte abrindo'],[396,'06:36 · geladeira aberta: café'],[405,'06:45 · cooktop aceso'],[420,'07:00 · cortinas da sala abrindo'],[440,'07:20 · portão abrindo, você sai de carro'],[480,'08:00 · casa vazia, tudo apagado'],[540,'09:00 · cotações enviadas no WhatsApp'],[620,'🎙 “Bárbara, cria o quarto do bebê.”'],[632,'✓ Quarto do bebê criado: berço, luz suave e babá eletrônica'],[720,'12:00 · casa em modo econômico'],[1000,'16:40 · portão abrindo, você chegou'],[1080,'18:00 · jardim e piscina acesos'],[1110,'18:30 · cena noite na sala'],[1140,'19:00 · geladeira aberta: jantar'],[1145,'19:05 · cooktop aceso'],[1180,'🎙 “Leva a cena Relax da sala para a cozinha.”'],[1192,'✓ Cena Relax agora mora na cozinha'],[1215,'20:15 · cinema: TV ligada, cortinas fechando'],[1280,'🎙 “Na cena Relax, liga a cascata e o LED da piscina.”'],[1292,'✓ Cena Relax atualizada: cascata e piscina incluídas'],[1300,'21:40 · abajures da suíte'],[1320,'22:00 · ar da suíte em 23°'],[1380,'23:00 · tudo apagado, portão trancado']];
+const EV=[[0,'00:00 · casa dormindo, ar da suíte em 23°'],[330,'05:30 · luzes do jardim apagadas'],[360,'06:00 · ar da suíte desligado'],[370,'06:10 · abajures acendem devagar: bom dia'],[390,'06:30 · cortinas da suíte abrindo'],[396,'06:36 · geladeira aberta: café'],[405,'06:45 · cooktop aceso'],[420,'07:00 · cortinas da sala abrindo'],[440,'07:20 · portão abrindo, você sai de carro'],[480,'08:00 · casa vazia, tudo apagado'],[540,'09:00 · cotações enviadas no WhatsApp'],[620,'🎙 “Barbara iA, cria o quarto do bebê.”'],[632,'✓ Quarto do bebê criado: berço, luz suave e babá eletrônica'],[720,'12:00 · casa em modo econômico'],[1000,'16:40 · portão abrindo, você chegou'],[1080,'18:00 · jardim e piscina acesos'],[1110,'18:30 · cena noite na sala'],[1140,'19:00 · geladeira aberta: jantar'],[1145,'19:05 · cooktop aceso'],[1180,'🎙 “Leva a cena Relax da sala para a cozinha.”'],[1192,'✓ Cena Relax agora mora na cozinha'],[1215,'20:15 · cinema: TV ligada, cortinas fechando'],[1280,'🎙 “Na cena Relax, liga a cascata e o LED da piscina.”'],[1292,'✓ Cena Relax atualizada: cascata e piscina incluídas'],[1300,'21:40 · abajures da suíte'],[1320,'22:00 · ar da suíte em 23°'],[1380,'23:00 · tudo apagado, portão trancado']];
 const OVR={};
 const st=(k,m)=>k in OVR?OVR[k]:S[k](m);
 const fmt=m=>String(m/60|0).padStart(2,'0')+':'+String(m%60|0).padStart(2,'0');
@@ -35,7 +35,7 @@ const fmt=m=>String(m/60|0).padStart(2,'0')+':'+String(m%60|0).padStart(2,'0');
 const host=$('#house'),cvs=$('#h4d');
 const sl=$('#tslider');let tMin=360,playing=true,inView=false;
 const MAN={};let manPill=null,SC=null;
-const AUTO=[[360,440,'06:00 · bom dia: cortinas abrem e o café vai pro fogo'],[440,540,'07:20 · portão abre e você sai de carro'],[540,620,'🎙 “Bárbara, cria o quarto do bebê.”'],[620,780,'✓ Quarto do bebê criado'],[780,1000,'Casa vazia: modo econômico'],[1000,1120,'Você chegou: portão abre e a casa acende'],[1120,1180,'🎙 “Leva a cena Relax para a cozinha.”'],[1180,1230,'✓ Cena Relax agora mora na cozinha'],[1230,1280,'🎙 “Põe a cascata na cena Relax.”'],[1280,1330,'✓ Cascata e piscina na cena Relax'],[1330,1440,'Boa noite: casa apagada e trancada, ar da suíte em 23°'],[0,330,'Madrugada: só o jardim aceso e o ar da suíte'],[330,360,'05:30 · jardim apaga, a casa vai acordar']];
+const AUTO=[[360,440,'06:00 · bom dia: cortinas abrem e o café vai pro fogo'],[440,540,'07:20 · portão abre e você sai de carro'],[540,620,'🎙 “Barbara iA, cria o quarto do bebê.”'],[620,780,'✓ Quarto do bebê criado'],[780,1000,'Casa vazia: modo econômico'],[1000,1120,'Você chegou: portão abre e a casa acende'],[1120,1180,'🎙 “Leva a cena Relax para a cozinha.”'],[1180,1230,'✓ Cena Relax agora mora na cozinha'],[1230,1280,'🎙 “Põe a cascata na cena Relax.”'],[1280,1330,'✓ Cascata e piscina na cena Relax'],[1330,1440,'Boa noite: casa apagada e trancada, ar da suíte em 23°'],[0,330,'Madrugada: só o jardim aceso e o ar da suíte'],[330,360,'05:30 · jardim apaga, a casa vai acordar']];
 const babyOn=m=>'baby' in MAN?MAN.baby:m>=620;
 const relaxOn=m=>!SC&&!('it' in OVR)&&m>=1080&&m<1400;
 const relaxAt=m=>('relax' in MAN?MAN.relax:m>=1180)?'cozinha':'sala';
@@ -522,15 +522,15 @@ host.addEventListener("click",redrawHouse);host.addEventListener("input",redrawH
 /* Finite folding-phone story. Local demonstration, no network or house commands. */
 (()=>{
 const q=s=>document.querySelector(s),phone=q('#foldPhone'),scene=q('#duoShowcase'),chat=q('#phoneChat'),button=q('#duoPause');
-const people=[['Bárbara','barbara']];
+const people=[['Barbara iA','barbara']];
 let elapsed=0,last=performance.now(),phase=-1,round=-1,visible=false,paused=false;const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 new IntersectionObserver(es=>{visible=es[0].isIntersecting;last=performance.now()},{threshold:.15}).observe(scene);
 function message(w,text){const d=document.createElement('div');d.className='chat-bubble '+w;d.textContent=text;const t=document.createElement('small');t.textContent='9:41 '+(w==='user'?'✓✓':'');d.appendChild(t);chat.appendChild(d);while(chat.children.length>4)chat.firstChild.remove()}
-function setStory(t){const n=Math.floor(t/25)%people.length,sec=t%25;let step=sec<3?0:sec<5?1:sec<9?2:sec<13?3:sec<17?4:sec<21?5:sec<24?6:7;if(n!==round){round=n;const [name,file]=people[n];q('#assistantName').textContent=name;q('#assistantPhoto').setAttribute('aria-label','Bárbara');phase=-1}const drafts={2:'Bom dia. Ative a luz alta.',3:'Agora luz baixa, por favor.',4:'Boa noite, '+people[n][0]+'.'};
+function setStory(t){const n=Math.floor(t/25)%people.length,sec=t%25;let step=sec<3?0:sec<5?1:sec<9?2:sec<13?3:sec<17?4:sec<21?5:sec<24?6:7;if(n!==round){round=n;const [name,file]=people[n];q('#assistantName').textContent=name;q('#assistantPhoto').setAttribute('aria-label','Barbara iA');phase=-1}const drafts={2:'Bom dia. Ative a luz alta.',3:'Agora luz baixa, por favor.',4:'Boa noite, '+people[n][0]+'.'};
 const starts={2:5,3:9,4:13};
 if(step===phase){if(drafts[step])q('#phoneTyped').textContent=drafts[step].slice(0,Math.floor((sec-starts[step])*14))||'Mensagem';return}phase=step;
 phone.classList.toggle('folding',step===1||step===6);phone.dataset.phase=step>=1&&step<6?'open':'closed';q('#phoneTyped').textContent='Mensagem';
-if(step===0){chat.replaceChildren();message('assistant','Bom dia! Sou '+people[n][0]+'. Vamos começar o dia?');q('#duoCaption').textContent='Uma mensagem chegou';q('#assistantStatus').textContent='Bárbara'}
+if(step===0){chat.replaceChildren();message('assistant','Bom dia! Sou '+people[n][0]+'. Vamos começar o dia?');q('#duoCaption').textContent='Uma mensagem chegou';q('#assistantStatus').textContent='Barbara iA'}
 if(step===1){q('#duoCaption').textContent='A conversa acompanha a abertura'}
 if(step===2){q('#phoneTyped').textContent='Bom dia. Ative a luz alta…';q('#assistantStatus').textContent='online';q('#duoCaption').textContent='Aberto, com espaço para conversar'}
 if(step===3){message('user','Bom dia. Ative a luz alta.');message('assistant','Luz alta preparada na casa modelo. ☀');q('#phoneTyped').textContent='Agora luz baixa, por favor…'}

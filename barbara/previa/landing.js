@@ -526,11 +526,11 @@ const people=[['Bárbara','barbara']];
 let elapsed=0,last=performance.now(),phase=-1,round=-1,visible=false,paused=false;const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 new IntersectionObserver(es=>{visible=es[0].isIntersecting;last=performance.now()},{threshold:.15}).observe(scene);
 function message(w,text){const d=document.createElement('div');d.className='chat-bubble '+w;d.textContent=text;const t=document.createElement('small');t.textContent='9:41 '+(w==='user'?'✓✓':'');d.appendChild(t);chat.appendChild(d);while(chat.children.length>4)chat.firstChild.remove()}
-function setStory(t){const n=Math.floor(t/25)%people.length,sec=t%25;let step=sec<3?0:sec<5?1:sec<9?2:sec<13?3:sec<17?4:sec<21?5:sec<24?6:7;if(n!==round){round=n;const [name,file]=people[n];q('#assistantName').textContent=name;q('#assistantPhoto').setAttribute('aria-label','Bárbara · ICONIC');phase=-1}const drafts={2:'Bom dia. Ative a luz alta.',3:'Agora luz baixa, por favor.',4:'Boa noite, '+people[n][0]+'.'};
+function setStory(t){const n=Math.floor(t/25)%people.length,sec=t%25;let step=sec<3?0:sec<5?1:sec<9?2:sec<13?3:sec<17?4:sec<21?5:sec<24?6:7;if(n!==round){round=n;const [name,file]=people[n];q('#assistantName').textContent=name;q('#assistantPhoto').setAttribute('aria-label','Bárbara');phase=-1}const drafts={2:'Bom dia. Ative a luz alta.',3:'Agora luz baixa, por favor.',4:'Boa noite, '+people[n][0]+'.'};
 const starts={2:5,3:9,4:13};
 if(step===phase){if(drafts[step])q('#phoneTyped').textContent=drafts[step].slice(0,Math.floor((sec-starts[step])*14))||'Mensagem';return}phase=step;
 phone.classList.toggle('folding',step===1||step===6);phone.dataset.phase=step>=1&&step<6?'open':'closed';q('#phoneTyped').textContent='Mensagem';
-if(step===0){chat.replaceChildren();message('assistant','Bom dia! Sou '+people[n][0]+'. Vamos começar o dia?');q('#duoCaption').textContent='Uma mensagem chegou';q('#assistantStatus').textContent='Bárbara · ICONIC'}
+if(step===0){chat.replaceChildren();message('assistant','Bom dia! Sou '+people[n][0]+'. Vamos começar o dia?');q('#duoCaption').textContent='Uma mensagem chegou';q('#assistantStatus').textContent='Bárbara'}
 if(step===1){q('#duoCaption').textContent='A conversa acompanha a abertura'}
 if(step===2){q('#phoneTyped').textContent='Bom dia. Ative a luz alta…';q('#assistantStatus').textContent='online';q('#duoCaption').textContent='Aberto, com espaço para conversar'}
 if(step===3){message('user','Bom dia. Ative a luz alta.');message('assistant','Luz alta preparada na casa modelo. ☀');q('#phoneTyped').textContent='Agora luz baixa, por favor…'}

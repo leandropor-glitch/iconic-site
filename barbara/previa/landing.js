@@ -5,7 +5,7 @@ const toast=t=>{const d=document.createElement('div');d.className='toast';d.text
 
 const hero={blink:0,talk:0,mouse:null,tgt:[0,0],next:0,t:0};/* Eye and page field share particle-field.js. */
 /* ===== hero ===== */
-const nm=$('#nm');nm.firstElementChild.textContent='BÁRBARA';nm.setAttribute('aria-label','Barbara iA');
+const nm=$('#nm');nm.firstElementChild.textContent='Barbara iA';nm.setAttribute('aria-label','Barbara iA');
 let sec=0;setInterval(()=>{sec++;$('#clk').textContent=String(sec/60|0).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')},1000);
 $('#more').onclick=e=>{const o=$('#tb').classList.toggle('open');e.currentTarget.textContent=o?'▴':'▾';e.currentTarget.setAttribute('aria-expanded',o)};
 $('#mic').onclick=()=>location.assign('https://leandropor-glitch.github.io/app-barbara/');
